@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Everton | Montador de móveis</title>
+  <meta name="description" content="Montagem de guarda-roupas, cozinhas, racks, camas e mais. Peça seu orçamento direto no WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap site-header__bar">
+      <a class="brand" href="#inicio">Everton <span>Montador</span></a>
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#antes-depois">Antes e depois</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+        <a class="btn btn--small" href="#" data-wa>Chamar no WhatsApp</a>
+      </nav>
+    </div>
+    <!-- Fita métrica: enche conforme a página rola -->
+    <div class="tape" aria-hidden="true"><div class="tape__fill"></div></div>
+  </header>
+
+  <main>
+
+    <!-- INÍCIO -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1>Seu móvel montado no esquadro, no nível e sem sobra de parafuso.</h1>
+          <p class="hero__lead">O Everton monta guarda-roupas, cozinhas, racks, camas e outros móveis na sua casa. Conte o que você precisa e receba o orçamento pelo WhatsApp.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#" data-wa>Pedir orçamento no WhatsApp</a>
+            <a class="link" href="#servicos">Ver serviços</a>
+          </div>
+        </div>
+
+        <figure class="hero__art">
+          <svg viewBox="0 0 420 420" role="img" aria-label="Desenho de um guarda-roupa com as medidas indicadas">
+            <!-- cota superior -->
+            <g class="dim">
+              <line x1="70" y1="34" x2="330" y2="34"/>
+              <line x1="70" y1="24" x2="70" y2="44"/>
+              <line x1="330" y1="24" x2="330" y2="44"/>
+            </g>
+            <rect class="dim-label" x="168" y="22" width="64" height="24" rx="2"/>
+            <text class="dim-text" x="200" y="39" text-anchor="middle">240 cm</text>
+            <!-- cota lateral -->
+            <g class="dim">
+              <line x1="372" y1="70" x2="372" y2="360"/>
+              <line x1="362" y1="70" x2="382" y2="70"/>
+              <line x1="362" y1="360" x2="382" y2="360"/>
+            </g>
+            <rect class="dim-label" x="340" y="203" width="64" height="24" rx="2"/>
+            <text class="dim-text" x="372" y="220" text-anchor="middle">260 cm</text>
+            <!-- guarda-roupa -->
+            <rect class="piece" x="70" y="70" width="260" height="290"/>
+            <line class="piece" x1="200" y1="70" x2="200" y2="360"/>
+            <rect class="handle" x="186" y="200" width="6" height="40"/>
+            <rect class="handle" x="208" y="200" width="6" height="40"/>
+            <line class="piece thin" x1="70" y1="150" x2="200" y2="150"/>
+            <line class="piece thin" x1="200" y1="150" x2="330" y2="150"/>
+            <!-- pés -->
+            <rect class="piece" x="84" y="360" width="16" height="10"/>
+            <rect class="piece" x="300" y="360" width="16" height="10"/>
+            <line class="floor" x1="40" y1="370" x2="360" y2="370"/>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="section" id="servicos">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>O que o Everton monta</h2>
+          <p>Marque os serviços que você precisa. O pedido é montado ao lado e segue para o WhatsApp com tudo escrito.</p>
+        </div>
+
+        <div class="pedido">
+          <div class="pedido__lista" role="group" aria-label="Serviços disponíveis">
+            <button class="item" type="button" aria-pressed="false" data-servico="Guarda-roupa e armário">
+              <span class="item__text">
+                <strong>Guarda-roupa e armário</strong>
+                <span>Portas de correr ou de abrir, gavetas e prateleiras, com ajuste fino.</span>
+              </span>
+              <span class="item__box" aria-hidden="true"></span>
+            </button>
+            <button class="item" type="button" aria-pressed="false" data-servico="Cozinha">
+              <span class="item__text">
+                <strong>Cozinha</strong>
+                <span>Armários, balcões e aéreos, firmes na parede.</span>
+              </span>
+              <span class="item__box" aria-hidden="true"></span>
+            </button>
+            <button class="item" type="button" aria-pressed="false" data-servico="Rack e painel de TV">
+              <span class="item__text">
+                <strong>Rack e painel de TV</strong>
+                <span>Montagem e fixação do painel na altura certa.</span>
+              </span>
+              <span class="item__box" aria-hidden="true"></span>
+            </button>
+            <button class="item" type="button" aria-pressed="false" data-servico="Cama, berço e beliche">
+              <span class="item__text">
+                <strong>Cama, berço e beliche</strong>
+                <span>Estrutura firme e segura, sem balanço.</span>
+              </span>
+              <span class="item__box" aria-hidden="true"></span>
+            </button>
+            <button class="item" type="button" aria-pressed="false" data-servico="Home office">
+              <span class="item__text">
+                <strong>Home office</strong>
+                <span>Escrivaninhas, estantes e gaveteiros.</span>
+              </span>
+              <span class="item__box" aria-hidden="true"></span>
+            </button>
+            <button class="item" type="button" aria-pressed="false" data-servico="Prateleiras e nichos">
+              <span class="item__text">
+                <strong>Prateleiras e nichos</strong>
+                <span>Instalação alinhada e nivelada.</span>
+              </span>
+              <span class="item__box" aria-hidden="true"></span>
+            </button>
+            <button class="item" type="button" aria-pressed="false" data-servico="Desmontagem e remontagem">
+              <span class="item__text">
+                <strong>Desmontagem e remontagem</strong>
+                <span>Para mudança de casa ou troca de ambiente.</span>
+              </span>
+              <span class="item__box" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <aside class="resumo" aria-live="polite">
+            <h3>Seu pedido</h3>
+            <p class="resumo__vazio">Nenhum serviço marcado ainda. Você também pode chamar direto e explicar o que precisa.</p>
+            <ul class="resumo__lista"></ul>
+            <a class="btn btn--block" href="#" data-wa-pedido>Pedir orçamento no WhatsApp</a>
+            <button class="resumo__limpar" type="button" hidden>Limpar seleção</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANTES E DEPOIS -->
+    <section class="section section--ink" id="antes-depois">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Antes e depois</h2>
+          <p>Arraste a barra amarela para ver a diferença entre as peças na caixa e o móvel pronto.</p>
+        </div>
+
+        <div class="ba-grid">
+          <figure class="ba" style="--antes: url('img/antes-1.jpg'); --depois: url('img/depois-1.jpg');">
+            <div class="ba__img ba__img--depois"></div>
+            <div class="ba__img ba__img--antes"></div>
+            <span class="ba__tag ba__tag--antes">Antes</span>
+            <span class="ba__tag ba__tag--depois">Depois</span>
+            <div class="ba__handle" aria-hidden="true"></div>
+            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do guarda-roupa">
+            <figcaption>Guarda-roupa</figcaption>
+          </figure>
+
+          <figure class="ba" style="--antes: url('img/antes-2.jpg'); --depois: url('img/depois-2.jpg');">
+            <div class="ba__img ba__img--depois"></div>
+            <div class="ba__img ba__img--antes"></div>
+            <span class="ba__tag ba__tag--antes">Antes</span>
+            <span class="ba__tag ba__tag--depois">Depois</span>
+            <div class="ba__handle" aria-hidden="true"></div>
+            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da cozinha">
+            <figcaption>Cozinha</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section" id="sobre">
+      <div class="wrap sobre">
+        <div class="sobre__text">
+          <h2>Sobre o Everton</h2>
+          <p>Everton é montador de móveis e atende na sua região. Monta móveis de várias marcas, lê o manual até o fim e confere esquadro e nível antes de dar o serviço por pronto.</p>
+          <p>Você acompanha tudo pelo WhatsApp: combina o dia, manda fotos do que será montado e recebe o valor antes de começar.</p>
+        </div>
+
+        <ol class="passos">
+          <li>
+            <strong>Você manda o pedido</strong>
+            <span>Diga o móvel, o local e, se puder, mande uma foto.</span>
+          </li>
+          <li>
+            <strong>Vocês combinam valor e dia</strong>
+            <span>O orçamento sai antes de qualquer serviço.</span>
+          </li>
+          <li>
+            <strong>Montagem na sua casa</strong>
+            <span>Móvel montado, ajustado e o espaço limpo no final.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contato" id="contato">
+      <div class="wrap contato__box">
+        <h2>Tem um móvel para montar?</h2>
+        <p>Chame o Everton no WhatsApp e peça seu orçamento.</p>
+        <div class="contato__actions">
+          <a class="btn btn--ink" href="#" data-wa>Chamar no WhatsApp</a>
+          <a class="btn btn--outline" href="#" data-instagram target="_blank" rel="noopener">Ver o Instagram</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__bar">
+      <p>© <span data-ano></span> Everton Montador de Móveis</p>
+      <a href="#" data-instagram target="_blank" rel="noopener">@montador_everton</a>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="#" data-wa aria-label="Chamar no WhatsApp">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.32A10 10 0 1 0 12 2Zm5.2 14.1c-.22.62-1.3 1.2-1.8 1.25-.46.05-1.04.07-1.68-.1a15 15 0 0 1-1.52-.56c-2.68-1.16-4.43-3.86-4.56-4.04-.13-.18-1.1-1.46-1.1-2.78 0-1.32.69-1.97.94-2.24.24-.27.53-.34.7-.34h.5c.16 0 .38-.06.6.46.22.54.75 1.86.82 2 .07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.27-.12.53.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.56.74 1.83.87.27.13.45.2.51.31.07.11.07.63-.15 1.25Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
