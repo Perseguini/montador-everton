@@ -1,0 +1,11 @@
+PASTA DE IMAGENS DO SITE
+
+Para trocar as imagens, salve os arquivos aqui com EXATAMENTE estes nomes:
+
+  logo.png     Logo do Everton (quadrada, de preferência 400x400 px)
+  hero-1.jpg   Foto de fundo do slide 1 (1920x900 px, escura ou com pouca luz)
+  hero-2.jpg   Foto de fundo do slide 2
+  hero-3.jpg   Foto de fundo do slide 3
+
+Enquanto esses arquivos não existirem, o site usa as ilustrações:
+  logo-provisoria.svg, fundo-1.svg, fundo-2.svg, fundo-3.svg

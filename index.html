@@ -1,30 +1,39 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Everton | Montador de móveis</title>
   <meta name="description" content="Montagem de guarda-roupas, cozinhas, racks, camas e mais. Peça seu orçamento direto no WhatsApp.">
+
+  <link rel="icon" href="img/logo-provisoria.svg" type="image/svg+xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%23ffd21f'/%3E%3Cpath fill='%231b2427' d='M34 28h14v64H34zM48 28h40v14H48zM48 53h28v14H48zM48 78h40v14H48z'/%3E%3C/svg%3E">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+  <!-- ========== CABEÇALHO ========== -->
   <header class="site-header">
     <div class="wrap site-header__bar">
+
       <a class="brand" href="#inicio" aria-label="Everton Montador, início">
-        <span class="brand__logo" data-logo>
-          <!-- Logo provisória. Para usar a logo real, salve em img/logo.png -->
-          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#ffd21f"/><path fill="#1b2427" d="M34 28h14v64H34zM48 28h40v14H48zM48 53h28v14H48zM48 78h40v14H48z"/></svg>
+        <span class="brand__logo">
+          <img src="img/logo-provisoria.svg" alt="" width="56" height="56" data-logo>
         </span>
         <span class="brand__name">Everton <span>Montador</span></span>
       </a>
 
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
-        <span></span><span></span><span></span>
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
 
       <nav class="menu" id="menu" aria-label="Principal">
@@ -34,15 +43,16 @@
         <a href="#contato">Contato</a>
         <a class="btn btn--small" href="#" data-wa>Fale comigo</a>
       </nav>
+
     </div>
   </header>
 
   <main>
 
-    <!-- INÍCIO: slider -->
+    <!-- ========== INÍCIO (slider) ========== -->
     <section class="hero" id="inicio" aria-roledescription="carrossel" aria-label="Destaques">
 
-      <div class="slide is-active" style="--foto: url('img/hero-1.jpg'); --fallback: linear-gradient(120deg, #1b2427, #2c3d42);">
+      <div class="slide slide--1 is-active">
         <div class="wrap slide__content">
           <h1>Everton, montador de móveis</h1>
           <p>Guarda-roupas, cozinhas, racks e camas montados na sua casa, no esquadro e com o espaço limpo no final.</p>
@@ -50,7 +60,7 @@
         </div>
       </div>
 
-      <div class="slide" style="--foto: url('img/hero-2.jpg'); --fallback: linear-gradient(120deg, #1b2427, #3a3226);" aria-hidden="true">
+      <div class="slide slide--2" aria-hidden="true">
         <div class="wrap slide__content">
           <h2>Cozinhas e armários firmes na parede</h2>
           <p>Portas alinhadas, gavetas no ponto e fixação segura, para o móvel durar e ficar bonito.</p>
@@ -58,7 +68,7 @@
         </div>
       </div>
 
-      <div class="slide" style="--foto: url('img/hero-3.jpg'); --fallback: linear-gradient(120deg, #1b2427, #263a3a);" aria-hidden="true">
+      <div class="slide slide--3" aria-hidden="true">
         <div class="wrap slide__content">
           <h2>Desmontagem e remontagem para mudança</h2>
           <p>Vai mudar de casa? Desmonto os móveis e monto de novo no endereço novo, sem perder peça nem parafuso.</p>
@@ -69,6 +79,7 @@
       <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Slide anterior">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
+
       <button class="hero__arrow hero__arrow--next" type="button" aria-label="Próximo slide">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </button>
@@ -78,11 +89,13 @@
         <button type="button" aria-label="Slide 2"></button>
         <button type="button" aria-label="Slide 3"></button>
       </div>
+
     </section>
 
-    <!-- SERVIÇOS -->
+    <!-- ========== SERVIÇOS ========== -->
     <section class="section" id="servicos">
       <div class="wrap">
+
         <div class="section__head">
           <h2>O que o Everton monta</h2>
           <p>Toque nos serviços que você precisa. O pedido segue para o WhatsApp com tudo escrito.</p>
@@ -92,7 +105,9 @@
 
           <button class="tile tile--wide" type="button" aria-pressed="false" data-servico="Guarda-roupa e armário">
             <span class="tile__check" aria-hidden="true"></span>
-            <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M9.5 12v2M14.5 12v2"/></svg></span>
+            <span class="tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M9.5 12v2M14.5 12v2"/></svg>
+            </span>
             <span class="tile__text">
               <strong>Guarda-roupa e armário</strong>
               <span>Portas de correr ou de abrir, gavetas e prateleiras, com ajuste fino.</span>
@@ -101,7 +116,9 @@
 
           <button class="tile" type="button" aria-pressed="false" data-servico="Cozinha">
             <span class="tile__check" aria-hidden="true"></span>
-            <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg></span>
+            <span class="tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg>
+            </span>
             <span class="tile__text">
               <strong>Cozinha</strong>
               <span>Armários, balcões e aéreos firmes na parede.</span>
@@ -110,7 +127,9 @@
 
           <button class="tile" type="button" aria-pressed="false" data-servico="Rack e painel de TV">
             <span class="tile__check" aria-hidden="true"></span>
-            <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M8 20h8M12 15v5"/></svg></span>
+            <span class="tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M8 20h8M12 15v5"/></svg>
+            </span>
             <span class="tile__text">
               <strong>Rack e painel de TV</strong>
               <span>Montagem e fixação do painel na altura certa.</span>
@@ -119,7 +138,9 @@
 
           <button class="tile" type="button" aria-pressed="false" data-servico="Cama, berço e beliche">
             <span class="tile__check" aria-hidden="true"></span>
-            <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/></svg></span>
+            <span class="tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/></svg>
+            </span>
             <span class="tile__text">
               <strong>Cama, berço e beliche</strong>
               <span>Estrutura firme e segura, sem balanço.</span>
@@ -128,7 +149,9 @@
 
           <button class="tile" type="button" aria-pressed="false" data-servico="Home office">
             <span class="tile__check" aria-hidden="true"></span>
-            <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8h18M5 8v12M19 8v12M9 8v5h6V8"/></svg></span>
+            <span class="tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 8h18M5 8v12M19 8v12M9 8v5h6V8"/></svg>
+            </span>
             <span class="tile__text">
               <strong>Home office</strong>
               <span>Escrivaninhas, estantes e gaveteiros.</span>
@@ -137,7 +160,9 @@
 
           <button class="tile" type="button" aria-pressed="false" data-servico="Prateleiras e nichos">
             <span class="tile__check" aria-hidden="true"></span>
-            <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M6 5v14M18 5v14"/></svg></span>
+            <span class="tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M6 5v14M18 5v14"/></svg>
+            </span>
             <span class="tile__text">
               <strong>Prateleiras e nichos</strong>
               <span>Instalação alinhada e nivelada.</span>
@@ -146,7 +171,9 @@
 
           <button class="tile tile--wide" type="button" aria-pressed="false" data-servico="Desmontagem e remontagem">
             <span class="tile__check" aria-hidden="true"></span>
-            <span class="tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></span>
+            <span class="tile__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>
+            </span>
             <span class="tile__text">
               <strong>Desmontagem e remontagem</strong>
               <span>Para mudança de casa ou troca de ambiente.</span>
@@ -157,9 +184,10 @@
       </div>
     </section>
 
-    <!-- SOBRE -->
+    <!-- ========== SOBRE ========== -->
     <section class="section section--dark" id="sobre">
       <div class="wrap sobre">
+
         <div class="sobre__text">
           <h2>Sobre o Everton</h2>
           <p>Everton é montador de móveis e atende na sua região. Monta móveis de várias marcas, lê o manual até o fim e confere esquadro e nível antes de dar o serviço por pronto.</p>
@@ -169,49 +197,58 @@
         <ol class="passos">
           <li>
             <span class="passos__num" aria-hidden="true"></span>
-            <div>
+            <div class="passos__texto">
               <strong>Você manda o pedido</strong>
               <span>Diga o móvel, o local e, se puder, mande uma foto.</span>
             </div>
           </li>
           <li>
             <span class="passos__num" aria-hidden="true"></span>
-            <div>
+            <div class="passos__texto">
               <strong>Vocês combinam valor e dia</strong>
               <span>O orçamento sai antes de qualquer serviço.</span>
             </div>
           </li>
           <li>
             <span class="passos__num" aria-hidden="true"></span>
-            <div>
+            <div class="passos__texto">
               <strong>Montagem na sua casa</strong>
               <span>Móvel montado, ajustado e o espaço limpo no final.</span>
             </div>
           </li>
         </ol>
+
       </div>
     </section>
 
-    <!-- CONTATO -->
+    <!-- ========== CONTATO ========== -->
     <section class="contato" id="contato">
       <div class="wrap contato__box">
+
         <div>
           <h2>Tem um móvel para montar?</h2>
           <p>Chame o Everton no WhatsApp e peça seu orçamento.</p>
         </div>
+
         <div class="contato__actions">
           <a class="btn btn--dark" href="#" data-wa>Chamar no WhatsApp</a>
           <a class="btn btn--outline" href="#" data-instagram target="_blank" rel="noopener">Ver o Instagram</a>
         </div>
+
       </div>
     </section>
 
   </main>
 
+  <!-- ========== RODAPÉ ========== -->
   <footer class="footer">
     <div class="wrap footer__bar">
       <p>© <span data-ano></span> Everton Montador de Móveis</p>
       <a href="#" data-instagram target="_blank" rel="noopener">@montador_everton</a>
+      <p class="footer__credito">
+        Site criado por
+        <a href="https://guilherme-ecru.vercel.app/" target="_blank" rel="noopener">Guilherme Perseguini</a>
+      </p>
     </div>
   </footer>
 
@@ -222,11 +259,15 @@
     <a class="btn btn--small" href="#" data-wa-pedido>Pedir orçamento</a>
   </div>
 
+  <!-- Botão flutuante do WhatsApp -->
   <a class="wa-float" href="#" data-wa aria-label="Chamar no WhatsApp">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.32A10 10 0 1 0 12 2Zm5.2 14.1c-.22.62-1.3 1.2-1.8 1.25-.46.05-1.04.07-1.68-.1a15 15 0 0 1-1.52-.56c-2.68-1.16-4.43-3.86-4.56-4.04-.13-.18-1.1-1.46-1.1-2.78 0-1.32.69-1.97.94-2.24.24-.27.53-.34.7-.34h.5c.16 0 .38-.06.6.46.22.54.75 1.86.82 2 .07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.27-.12.53.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.56.74 1.83.87.27.13.45.2.51.31.07.11.07.63-.15 1.25Z"/></svg>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.32A10 10 0 1 0 12 2Zm5.2 14.1c-.22.62-1.3 1.2-1.8 1.25-.46.05-1.04.07-1.68-.1a15 15 0 0 1-1.52-.56c-2.68-1.16-4.43-3.86-4.56-4.04-.13-.18-1.1-1.46-1.1-2.78 0-1.32.69-1.97.94-2.24.24-.27.53-.34.7-.34h.5c.16 0 .38-.06.6.46.22.54.75 1.86.82 2 .07.13.11.29.02.47-.09.18-.13.29-.27.45-.13.16-.28.35-.4.47-.13.13-.27.27-.12.53.16.27.7 1.15 1.5 1.86 1.03.92 1.9 1.2 2.17 1.34.27.13.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.25.09 1.56.74 1.83.87.27.13.45.2.51.31.07.11.07.63-.15 1.25Z"/>
+    </svg>
     <span>WhatsApp</span>
   </a>
 
   <script src="script.js"></script>
 </body>
+
 </html>
