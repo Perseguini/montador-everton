@@ -16,8 +16,8 @@
 /* ---------- 1. Configuração (edite aqui) ---------- */
 
 const CONFIG = {
-  // WhatsApp: código do país + DDD + número, só dígitos. Exemplo: 5567999999999
-  whatsapp: "5567999999999",
+  // WhatsApp: código do país + DDD + número, só dígitos. Exemplo: 5544999999999
+  whatsapp: "5544999811790",
 
   // Usuário do Instagram, sem o @
   instagram: "montador_everton",

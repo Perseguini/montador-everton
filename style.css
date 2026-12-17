@@ -642,17 +642,11 @@ a {
   color: var(--white);
 }
 
-.footer__credito {
-  flex-basis: 100%;
-  margin-top: 0.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
+
 
 .footer__credito a {
   text-underline-offset: 3px;
 }
-
 
 /* ---------- 8. Barra do pedido e botão do WhatsApp ---------- */
 
