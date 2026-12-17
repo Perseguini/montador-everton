@@ -8,6 +8,10 @@ const CONFIG = {
   whatsapp: "5567999999999",
   instagram: "montador_everton",
   mensagemPadrao: "Olá, Everton! Vi seu site e quero pedir um orçamento de montagem.",
+  // Salve a logo do Everton nesse caminho e ela entra sozinha no site
+  logo: "img/logo.png",
+  // Tempo de troca dos slides, em milissegundos
+  tempoSlide: 6500,
 };
 
 /* ---------- Links de WhatsApp e Instagram ---------- */
@@ -29,6 +33,18 @@ document.querySelectorAll("[data-ano]").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
+/* ---------- Logo: usa img/logo.png se existir ---------- */
+const testeLogo = new Image();
+testeLogo.onload = () => {
+  document.querySelectorAll("[data-logo]").forEach((espaco) => {
+    const img = new Image();
+    img.src = CONFIG.logo;
+    img.alt = "Logo do Everton Montador";
+    espaco.replaceChildren(img);
+  });
+};
+testeLogo.src = CONFIG.logo;
+
 /* ---------- Menu no celular ---------- */
 const menuBtn = document.querySelector(".menu-btn");
 const menu = document.getElementById("menu");
@@ -48,79 +64,101 @@ menuBtn.addEventListener("click", () => {
 
 menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", fecharMenu));
 
-/* ---------- Fita métrica: progresso da rolagem ---------- */
-let aguardandoFrame = false;
+/* ---------- Slider do início ---------- */
+const hero = document.querySelector(".hero");
+const slides = [...hero.querySelectorAll(".slide")];
+const pontos = [...hero.querySelectorAll(".hero__dots button")];
+let atual = 0;
+let timer = null;
 
-function atualizarFita() {
-  const rolavel = document.documentElement.scrollHeight - window.innerHeight;
-  const progresso = rolavel > 0 ? window.scrollY / rolavel : 0;
-  document.documentElement.style.setProperty("--progresso", Math.min(1, Math.max(0, progresso)).toFixed(4));
-  aguardandoFrame = false;
+function mostrar(n) {
+  atual = (n + slides.length) % slides.length;
+  slides.forEach((s, i) => {
+    const ativo = i === atual;
+    s.classList.toggle("is-active", ativo);
+    s.setAttribute("aria-hidden", String(!ativo));
+  });
+  pontos.forEach((p, i) => {
+    if (i === atual) p.setAttribute("aria-current", "true");
+    else p.removeAttribute("aria-current");
+  });
 }
 
-window.addEventListener(
-  "scroll",
-  () => {
-    if (!aguardandoFrame) {
-      aguardandoFrame = true;
-      requestAnimationFrame(atualizarFita);
-    }
-  },
-  { passive: true }
-);
-window.addEventListener("resize", atualizarFita);
-atualizarFita();
+const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function iniciarAuto() {
+  if (reduzirMovimento) return;
+  pararAuto();
+  timer = setInterval(() => mostrar(atual + 1), CONFIG.tempoSlide);
+}
+
+function pararAuto() {
+  clearInterval(timer);
+  timer = null;
+}
+
+hero.querySelector(".hero__arrow--prev").addEventListener("click", () => { mostrar(atual - 1); iniciarAuto(); });
+hero.querySelector(".hero__arrow--next").addEventListener("click", () => { mostrar(atual + 1); iniciarAuto(); });
+pontos.forEach((p, i) => p.addEventListener("click", () => { mostrar(i); iniciarAuto(); }));
+
+// Pausa enquanto o mouse está em cima ou o teclado está dentro do slider
+hero.addEventListener("mouseenter", pararAuto);
+hero.addEventListener("mouseleave", iniciarAuto);
+hero.addEventListener("focusin", pararAuto);
+hero.addEventListener("focusout", iniciarAuto);
+
+// Gesto de arrastar no celular
+let toqueInicial = null;
+hero.addEventListener("touchstart", (e) => { toqueInicial = e.touches[0].clientX; }, { passive: true });
+hero.addEventListener("touchend", (e) => {
+  if (toqueInicial === null) return;
+  const diferenca = e.changedTouches[0].clientX - toqueInicial;
+  if (Math.abs(diferenca) > 50) { mostrar(atual + (diferenca < 0 ? 1 : -1)); iniciarAuto(); }
+  toqueInicial = null;
+}, { passive: true });
+
+iniciarAuto();
 
 /* ---------- Pedido de serviços ---------- */
-const itens = document.querySelectorAll(".item");
-const listaResumo = document.querySelector(".resumo__lista");
-const vazio = document.querySelector(".resumo__vazio");
-const limpar = document.querySelector(".resumo__limpar");
+const tiles = document.querySelectorAll(".tile");
+const barra = document.querySelector(".barra");
+const contagem = document.querySelector("[data-contagem]");
+const limpar = document.querySelector(".barra__limpar");
 const botaoPedido = document.querySelector("[data-wa-pedido]");
 
 function selecionados() {
-  return [...itens]
-    .filter((i) => i.getAttribute("aria-pressed") === "true")
-    .map((i) => i.dataset.servico);
+  return [...tiles]
+    .filter((t) => t.getAttribute("aria-pressed") === "true")
+    .map((t) => t.dataset.servico);
 }
 
 function atualizarPedido() {
   const lista = selecionados();
+  const n = lista.length;
 
-  listaResumo.innerHTML = "";
-  lista.forEach((nome) => {
-    const li = document.createElement("li");
-    li.textContent = nome;
-    listaResumo.appendChild(li);
-  });
+  barra.classList.toggle("is-visible", n > 0);
+  document.body.classList.toggle("tem-pedido", n > 0);
+  contagem.textContent = `${n} ${n === 1 ? "serviço marcado" : "serviços marcados"}`;
 
-  vazio.hidden = lista.length > 0;
-  limpar.hidden = lista.length === 0;
+  const texto = n === 0
+    ? CONFIG.mensagemPadrao
+    : "Olá, Everton! Vi seu site e quero um orçamento para:\n" + lista.map((s) => `- ${s}`).join("\n");
 
-  if (lista.length === 0) {
-    botaoPedido.textContent = "Pedir orçamento no WhatsApp";
-    botaoPedido.href = linkWhatsApp(CONFIG.mensagemPadrao);
-  } else {
-    botaoPedido.textContent = `Pedir orçamento (${lista.length})`;
-    const texto =
-      "Olá, Everton! Vi seu site e quero um orçamento para:\n" +
-      lista.map((s) => `- ${s}`).join("\n");
-    botaoPedido.href = linkWhatsApp(texto);
-  }
+  botaoPedido.href = linkWhatsApp(texto);
   botaoPedido.target = "_blank";
   botaoPedido.rel = "noopener";
 }
 
-itens.forEach((item) => {
-  item.addEventListener("click", () => {
-    const ativo = item.getAttribute("aria-pressed") === "true";
-    item.setAttribute("aria-pressed", String(!ativo));
+tiles.forEach((tile) => {
+  tile.addEventListener("click", () => {
+    const ativo = tile.getAttribute("aria-pressed") === "true";
+    tile.setAttribute("aria-pressed", String(!ativo));
     atualizarPedido();
   });
 });
 
 limpar.addEventListener("click", () => {
-  itens.forEach((i) => i.setAttribute("aria-pressed", "false"));
+  tiles.forEach((t) => t.setAttribute("aria-pressed", "false"));
   atualizarPedido();
 });
 
