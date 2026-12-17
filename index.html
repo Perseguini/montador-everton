@@ -8,13 +8,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='14' fill='%2312263a'/%3E%3Cpath fill='%23ffc21a' d='M26 22h14v76H26zM40 22h54v14H40zM40 53h38v14H40zM40 84h54v14H40z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="site-header">
     <div class="wrap site-header__bar">
-      <a class="brand" href="#inicio">Everton <span>Montador</span></a>
+      <a class="brand" href="#inicio" aria-label="Everton Montador, início">
+        <svg class="brand__mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#12263a"/><path fill="#ffc21a" d="M26 22h14v76H26zM40 22h54v14H40zM40 53h38v14H40zM40 84h54v14H40z"/></svg>
+        <span class="brand__name">Everton <span>Montador</span></span>
+      </a>
 
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
         <span></span><span></span><span></span>
@@ -22,7 +26,6 @@
 
       <nav class="menu" id="menu" aria-label="Principal">
         <a href="#servicos">Serviços</a>
-        <a href="#antes-depois">Antes e depois</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
         <a class="btn btn--small" href="#" data-wa>Chamar no WhatsApp</a>
@@ -38,43 +41,38 @@
     <section class="hero" id="inicio">
       <div class="wrap hero__grid">
         <div class="hero__text">
-          <h1>Seu móvel montado no esquadro, no nível e sem sobra de parafuso.</h1>
-          <p class="hero__lead">O Everton monta guarda-roupas, cozinhas, racks, camas e outros móveis na sua casa. Conte o que você precisa e receba o orçamento pelo WhatsApp.</p>
+          <h1 class="wordmark" aria-label="Everton">
+            <span aria-hidden="true" style="--i:0">E</span><span aria-hidden="true" style="--i:1">v</span><span aria-hidden="true" style="--i:2">e</span><span aria-hidden="true" style="--i:3">r</span><span aria-hidden="true" style="--i:4">t</span><span aria-hidden="true" style="--i:5">o</span><span aria-hidden="true" style="--i:6">n</span>
+          </h1>
+          <p class="hero__role">Montador de móveis</p>
+          <p class="hero__lead">Guarda-roupa, cozinha, rack, cama e mais, montados na sua casa. Conte o que você precisa e receba o orçamento pelo WhatsApp.</p>
           <div class="hero__actions">
-            <a class="btn" href="#" data-wa>Pedir orçamento no WhatsApp</a>
+            <a class="btn btn--ink" href="#" data-wa>Pedir orçamento no WhatsApp</a>
             <a class="link" href="#servicos">Ver serviços</a>
           </div>
         </div>
 
         <figure class="hero__art">
-          <svg viewBox="0 0 420 420" role="img" aria-label="Desenho de um guarda-roupa com as medidas indicadas">
-            <!-- cota superior -->
-            <g class="dim">
-              <line x1="70" y1="34" x2="330" y2="34"/>
-              <line x1="70" y1="24" x2="70" y2="44"/>
-              <line x1="330" y1="24" x2="330" y2="44"/>
+          <!-- Logo: o "E" é uma estante, e cada prateleira recebe seus objetos -->
+          <svg class="shelf" viewBox="0 0 300 300" role="img" aria-label="Logo do Everton: um E formado por uma estante com objetos nas prateleiras">
+            <g class="frame">
+              <rect class="part part--side" x="30" y="30" width="36" height="240"/>
+              <rect class="part part--top" x="66" y="30" width="190" height="24"/>
+              <rect class="part part--mid" x="66" y="138" width="140" height="24"/>
+              <rect class="part part--bot" x="66" y="246" width="190" height="24"/>
             </g>
-            <rect class="dim-label" x="168" y="22" width="64" height="24" rx="2"/>
-            <text class="dim-text" x="200" y="39" text-anchor="middle">240 cm</text>
-            <!-- cota lateral -->
-            <g class="dim">
-              <line x1="372" y1="70" x2="372" y2="360"/>
-              <line x1="362" y1="70" x2="382" y2="70"/>
-              <line x1="362" y1="360" x2="382" y2="360"/>
+            <g class="screws">
+              <circle cx="48" cy="42" r="3.5"/><circle cx="48" cy="150" r="3.5"/><circle cx="48" cy="258" r="3.5"/>
+              <circle cx="244" cy="42" r="3.5"/><circle cx="194" cy="150" r="3.5"/><circle cx="244" cy="258" r="3.5"/>
             </g>
-            <rect class="dim-label" x="340" y="203" width="64" height="24" rx="2"/>
-            <text class="dim-text" x="372" y="220" text-anchor="middle">260 cm</text>
-            <!-- guarda-roupa -->
-            <rect class="piece" x="70" y="70" width="260" height="290"/>
-            <line class="piece" x1="200" y1="70" x2="200" y2="360"/>
-            <rect class="handle" x="186" y="200" width="6" height="40"/>
-            <rect class="handle" x="208" y="200" width="6" height="40"/>
-            <line class="piece thin" x1="70" y1="150" x2="200" y2="150"/>
-            <line class="piece thin" x1="200" y1="150" x2="330" y2="150"/>
-            <!-- pés -->
-            <rect class="piece" x="84" y="360" width="16" height="10"/>
-            <rect class="piece" x="300" y="360" width="16" height="10"/>
-            <line class="floor" x1="40" y1="370" x2="360" y2="370"/>
+            <g class="items">
+              <!-- prateleira do meio: livros e vaso -->
+              <g class="item-a"><rect class="obj" x="82" y="82" width="16" height="56" fill="#ffffff"/><rect class="obj" x="100" y="70" width="18" height="68" fill="#55697c"/><rect class="obj" x="120" y="90" width="14" height="48" fill="#b98a52"/></g>
+              <g class="item-b"><path class="obj" d="M152 114h36l-5 24h-26z" fill="#b98a52"/><circle class="obj" cx="170" cy="98" r="17" fill="#3f8a5a"/></g>
+              <!-- prateleira de baixo: caixa e abajur -->
+              <g class="item-c"><rect class="obj" x="84" y="196" width="64" height="50" fill="#ffffff"/><line class="obj" x1="84" y1="214" x2="148" y2="214"/><rect class="obj" x="106" y="206" width="20" height="6" fill="#12263a"/></g>
+              <g class="item-d"><ellipse class="obj" cx="206" cy="244" rx="16" ry="4" fill="#12263a"/><line class="obj" x1="206" y1="240" x2="206" y2="192"/><path class="obj" d="M188 192h36l-8-24h-20z" fill="#ffffff"/></g>
+            </g>
           </svg>
         </figure>
       </div>
@@ -152,40 +150,8 @@
       </div>
     </section>
 
-    <!-- ANTES E DEPOIS -->
-    <section class="section section--ink" id="antes-depois">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>Antes e depois</h2>
-          <p>Arraste a barra amarela para ver a diferença entre as peças na caixa e o móvel pronto.</p>
-        </div>
-
-        <div class="ba-grid">
-          <figure class="ba" style="--antes: url('img/antes-1.jpg'); --depois: url('img/depois-1.jpg');">
-            <div class="ba__img ba__img--depois"></div>
-            <div class="ba__img ba__img--antes"></div>
-            <span class="ba__tag ba__tag--antes">Antes</span>
-            <span class="ba__tag ba__tag--depois">Depois</span>
-            <div class="ba__handle" aria-hidden="true"></div>
-            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do guarda-roupa">
-            <figcaption>Guarda-roupa</figcaption>
-          </figure>
-
-          <figure class="ba" style="--antes: url('img/antes-2.jpg'); --depois: url('img/depois-2.jpg');">
-            <div class="ba__img ba__img--depois"></div>
-            <div class="ba__img ba__img--antes"></div>
-            <span class="ba__tag ba__tag--antes">Antes</span>
-            <span class="ba__tag ba__tag--depois">Depois</span>
-            <div class="ba__handle" aria-hidden="true"></div>
-            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da cozinha">
-            <figcaption>Cozinha</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <!-- SOBRE -->
-    <section class="section" id="sobre">
+    <section class="section section--ink" id="sobre">
       <div class="wrap sobre">
         <div class="sobre__text">
           <h2>Sobre o Everton</h2>

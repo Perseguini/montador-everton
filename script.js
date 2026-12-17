@@ -125,11 +125,3 @@ limpar.addEventListener("click", () => {
 });
 
 atualizarPedido();
-
-/* ---------- Antes e depois ---------- */
-document.querySelectorAll(".ba").forEach((ba) => {
-  const range = ba.querySelector(".ba__range");
-  const mover = () => ba.style.setProperty("--pos", `${range.value}%`);
-  range.addEventListener("input", mover);
-  mover();
-});
