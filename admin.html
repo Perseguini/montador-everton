@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel | Everton Montador</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/logo-provisoria.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="painel"><div class="wrap">
+    <h1>Painel das montagens</h1>
+    <p data-aviso role="status"></p>
+    <form class="caixa" id="login">
+      <label>E-mail <input type="email" name="email" required autocomplete="username"></label>
+      <label>Senha <input type="password" name="senha" required autocomplete="current-password"></label>
+      <button class="btn">Entrar</button>
+    </form>
+    <div id="area" hidden>
+      <form class="caixa" id="envio">
+        <label>Título <input name="titulo" required maxlength="80" placeholder="Ex.: Cozinha planejada"></label>
+        <label>Fotos e vídeos (até 50 MB cada) <input type="file" name="arquivos" accept="image/*,video/mp4,video/webm" multiple required></label>
+        <button class="btn">Publicar</button>
+      </form>
+      <p><button class="btn btn--small" id="backup" type="button">Baixar backup</button>
+         <button class="btn btn--small" id="sair" type="button">Sair</button></p>
+      <div class="galeria" data-galeria></div>
+    </div>
+  </div></main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="banco-config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

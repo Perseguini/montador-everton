@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Montagens | Everton Montador</title>
+  <link rel="icon" href="img/logo-provisoria.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ========== CABEÇALHO ========== -->
+  <header class="site-header site-header--solida">
+    <div class="wrap site-header__bar">
+
+      <a class="brand" href="index.html" aria-label="Everton Montador, início">
+        <span class="brand__logo">
+          <img src="img/logo-provisoria.svg" alt="" width="56" height="56" data-logo>
+        </span>
+        <span class="brand__name">Everton <span>Montador</span></span>
+      </a>
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="index.html">Início</a>
+        <a href="index.html#servicos">Serviços</a>
+        <a href="montagens.html">Montagens</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="index.html#contato">Contato</a>
+        <a class="btn btn--small" href="https://wa.me/5544999811790" target="_blank" rel="noopener">Fale comigo</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="pagina"><div class="wrap">
+    <h1>Montagens</h1>
+    <p data-aviso>Carregando…</p>
+    <div class="galeria" data-galeria></div>
+  </div></main>
+  <!-- ========== RODAPÉ ========== -->
+  <footer class="footer">
+    <div class="wrap footer__bar">
+      <p>© <span data-ano></span> Everton Montador de Móveis</p>
+      <p class="footer__credito">
+        Site criado por
+        <a href="https://guilherme-ecru.vercel.app/" target="_blank" rel="noopener">Guilherme Perseguini</a>
+      </p>
+    </div>
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="banco-config.js"></script>
+  <script src="montagens.js"></script>
+</body>
+</html>
