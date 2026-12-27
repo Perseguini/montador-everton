@@ -1,19 +1,45 @@
-// Cole aqui os dados do seu projeto Supabase (Project Settings > API).
-// Use SOMENTE a chave "anon / publishable". Nunca a "service_role / secret".
-const SUPABASE_URL = "COLE_A_URL_AQUI";
-const SUPABASE_KEY = "COLE_A_CHAVE_ANON_AQUI";
+// Cole aqui os dados do seu projeto no Appwrite. Não use API Key no site.
+const CONFIG_BANCO = {
+  endpoint: "https://nyc.cloud.appwrite.io/v1",
+  projeto: "6b305fb800100af9f6ae",
+  database: "6b3061e6000101eeb81e",
+  tabela: "montagens",
+  bucket: "montagens",
+};
 
-const banco = SUPABASE_URL.startsWith("http")
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-  : null;
+let banco = null;
+if (CONFIG_BANCO.endpoint.startsWith("http")) {
+  const cliente = new Appwrite.Client().setEndpoint(CONFIG_BANCO.endpoint).setProject(CONFIG_BANCO.projeto);
+  banco = {
+    conta: new Appwrite.Account(cliente),
+    tabelas: new Appwrite.TablesDB(cliente),
+    arquivos: new Appwrite.Storage(cliente),
+  };
+}
 
-const urlArquivo = (caminho) =>
-  banco.storage.from("montagens").getPublicUrl(caminho).data.publicUrl;
+const ALVO = { databaseId: CONFIG_BANCO.database, tableId: CONFIG_BANCO.tabela };
+
+// Busca todos os itens, de 100 em 100
+async function buscarItens() {
+  const itens = [];
+  while (true) {
+    const { rows } = await banco.tabelas.listRows({ ...ALVO, queries: [
+      Appwrite.Query.orderDesc("$createdAt"),
+      Appwrite.Query.limit(100),
+      Appwrite.Query.offset(itens.length),
+    ] });
+    itens.push(...rows);
+    if (rows.length < 100) return itens;
+  }
+}
+
+const urlArquivo = (fileId) =>
+  banco.arquivos.getFileView({ bucketId: CONFIG_BANCO.bucket, fileId });
 
 function criarCartao(item) {
   const figura = document.createElement("figure");
   const midia = document.createElement(item.tipo === "video" ? "video" : "img");
-  midia.src = urlArquivo(item.caminho);
+  midia.src = urlArquivo(item.arquivo);
   if (item.tipo === "video") {
     midia.controls = true;
     midia.preload = "metadata";
