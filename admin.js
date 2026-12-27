@@ -28,7 +28,27 @@ async function listar() {
       }
       listar();
     };
-    cartao.append(botao);
+    const excluir = document.createElement("button");
+    excluir.className = "btn btn--small";
+    excluir.textContent = "Excluir";
+    excluir.onclick = async () => {
+      if (!confirm(`Excluir "${item.titulo}" para sempre? Não dá para desfazer.`)) return;
+      excluir.disabled = true;
+      try {
+        try {
+          await banco.arquivos.deleteFile({ bucketId: CONFIG_BANCO.bucket, fileId: item.arquivo });
+        } catch (erro) {
+          if (erro.code !== 404) throw erro; // arquivo que já não existe não impede a exclusão
+        }
+        await banco.tabelas.deleteRow({ ...ALVO, rowId: item.$id });
+      } catch (erro) {
+        excluir.disabled = false;
+        return avisar("Não foi possível excluir: " + erro.message);
+      }
+      avisar("Excluído.");
+      listar();
+    };
+    cartao.append(botao, " ", excluir);
     return cartao;
   }));
 }
