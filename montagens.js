@@ -11,11 +11,12 @@ async function carregar() {
   const aviso = document.querySelector("[data-aviso]");
   if (!banco) return (aviso.textContent = "Em breve, fotos e vídeos das montagens.");
 
-  const { data, error } = await banco.from("montagens").select("*")
-    .is("apagado_em", null).order("criado_em", { ascending: false });
-
-  if (error) return (aviso.textContent = "Não foi possível carregar. Atualize a página.");
-  aviso.textContent = data.length ? "" : "Em breve, fotos e vídeos das montagens.";
-  document.querySelector("[data-galeria]").append(...data.map(criarCartao));
+  try {
+    const itens = (await buscarItens()).filter((item) => !item.oculto);
+    aviso.textContent = itens.length ? "" : "Em breve, fotos e vídeos das montagens.";
+    document.querySelector("[data-galeria]").append(...itens.map(criarCartao));
+  } catch {
+    aviso.textContent = "Não foi possível carregar. Atualize a página.";
+  }
 }
 carregar();

@@ -9,21 +9,23 @@ function mostrar(logado) {
 }
 
 async function listar() {
-  const { data, error } = await banco.from("montagens").select("*")
-    .order("criado_em", { ascending: false });
-  if (error) return avisar("Erro ao listar: " + error.message);
-  itens = data;
+  try {
+    itens = await buscarItens();
+  } catch (erro) {
+    return avisar("Erro ao listar: " + erro.message);
+  }
   $("[data-galeria]").replaceChildren(...data.map((item) => {
     const cartao = criarCartao(item);
     const botao = document.createElement("button");
     botao.className = "btn btn--small";
-    botao.textContent = item.apagado_em ? "Restaurar" : "Tirar do site";
-    cartao.classList.toggle("oculto", Boolean(item.apagado_em));
+    botao.textContent = item.oculto ? "Restaurar" : "Tirar do site";
+    cartao.classList.toggle("oculto", item.oculto);
     botao.onclick = async () => {
-      const { error } = await banco.from("montagens")
-        .update({ apagado_em: item.apagado_em ? null : new Date().toISOString() })
-        .eq("id", item.id);
-      if (error) return avisar("Erro: " + error.message);
+      try {
+        await banco.tabelas.updateRow({ ...ALVO, rowId: item.$id, data: { oculto: !item.oculto } });
+      } catch (erro) {
+        return avisar("Erro: " + erro.message);
+      }
       listar();
     };
     cartao.append(botao);
@@ -46,8 +48,11 @@ async function reduzir(arquivo) {
 $("#login").onsubmit = async (e) => {
   e.preventDefault();
   const { email, senha } = e.target.elements;
-  const { error } = await banco.auth.signInWithPassword({ email: email.value, password: senha.value });
-  if (error) return avisar("E-mail ou senha incorretos.");
+  try {
+    await banco.conta.createEmailPasswordSession({ email: email.value, password: senha.value });
+  } catch (erro) {
+    return avisar("Não foi possível entrar: " + erro.message);
+  }
   avisar("");
   mostrar(true);
 };
@@ -64,12 +69,17 @@ $("#envio").onsubmit = async (e) => {
       const video = original.type.startsWith("video/");
       const arquivo = await reduzir(original);
       const ext = video ? original.name.split(".").pop().toLowerCase() : "jpg";
-      const caminho = `${crypto.randomUUID()}.${ext}`;
-      const envio = await banco.storage.from("montagens").upload(caminho, arquivo, { contentType: arquivo.type });
-      if (envio.error) throw envio.error;
-      const salvo = await banco.from("montagens")
-        .insert({ titulo: form.elements.titulo.value.trim(), tipo: video ? "video" : "foto", caminho });
-      if (salvo.error) throw salvo.error;
+      const enviado = await banco.arquivos.createFile({
+        bucketId: CONFIG_BANCO.bucket,
+        fileId: Appwrite.ID.unique(),
+        file: new File([arquivo], `montagem.${ext}`, { type: arquivo.type }),
+      });
+      await banco.tabelas.createRow({ ...ALVO, rowId: Appwrite.ID.unique(), data: {
+        titulo: form.elements.titulo.value.trim(),
+        tipo: video ? "video" : "foto",
+        arquivo: enviado.$id,
+        oculto: false,
+      } });
     }
     form.reset();
     avisar("Publicado.");
@@ -86,9 +96,9 @@ $("#backup").onclick = async () => {
     zip.file("dados.json", JSON.stringify(itens, null, 2));
     for (const [i, item] of itens.entries()) {
       avisar(`Baixando ${i + 1} de ${itens.length}…`);
-      const { data, error } = await banco.storage.from("montagens").download(item.caminho);
-      if (error) throw error;
-      zip.file(item.caminho, data);
+      const resposta = await fetch(banco.arquivos.getFileDownload({ bucketId: CONFIG_BANCO.bucket, fileId: item.arquivo }));
+      if (!resposta.ok) throw new Error("arquivo não encontrado");
+      zip.file(`${item.arquivo}.${item.tipo === "video" ? "mp4" : "jpg"}`, await resposta.blob());
     }
     const link = document.createElement("a");
     link.href = URL.createObjectURL(await zip.generateAsync({ type: "blob" }));
@@ -101,11 +111,11 @@ $("#backup").onclick = async () => {
 };
 
 $("#sair").onclick = async () => {
-  await banco.auth.signOut();
+  await banco.conta.deleteSession({ sessionId: "current" });
   mostrar(false);
 };
 
-if (banco) banco.auth.getSession().then(({ data }) => mostrar(Boolean(data.session)));
+if (banco) banco.conta.get().then(() => mostrar(true), () => mostrar(false));
 else {
   $("#login").hidden = true;
   avisar("Configure o arquivo banco-config.js (veja o LEIA-ME).");
