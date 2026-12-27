@@ -14,7 +14,7 @@ async function listar() {
   } catch (erro) {
     return avisar("Erro ao listar: " + erro.message);
   }
-  $("[data-galeria]").replaceChildren(...data.map((item) => {
+  $("[data-galeria]").replaceChildren(...itens.map((item) => {
     const cartao = criarCartao(item);
     const botao = document.createElement("button");
     botao.className = "btn btn--small";
